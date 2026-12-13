@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FIRE 報酬率試算</title>
-<meta name="claude:search" content="財務自由（FIRE）退休試算器：回答七個問題，或跳過問答直接在頁面上填寫、拖拉年齡、現有資產、每月投入與退休後支出，即時算出要在想要的年齡退休，投資組合每年需要多少年化報酬率。有一生資產曲線、難易度與市場參考值比較、可調整條件建議，以及可下載的分享圖。深藍底、天藍與粉紅配色的單頁工具。">
+<meta name="claude:search" content="財務自由（FIRE）退休試算器：回答七個問題，或跳過問答直接在頁面上填寫、拖拉年齡、現有資產、每月投入與退休後支出，即時算出要在想要的年齡退休，投資組合每年需要多少年化報酬率。有一生資產曲線、難易度與市場參考值比較、可調整條件建議，以及可下載的分享圖。淺綠底、森林綠與陶土橘配色的單頁工具。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--sea:#0a2540;--sea2:#0d2c4b;--deep:#071b30;--line:rgba(143,211,255,.16);--sky:#8fd3ff;--pink:#ff5c8a;--ink:#fff;--mute:#a7bfd6;--f:"Hanken Grotesk","Noto Sans TC",system-ui,sans-serif}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#F5F7F2;--band:#EBF0E6;--panel:#FFFFFF;--well:#F0F3EC;--line:rgba(31,45,36,.12);--grow:#2A7353;--spend:#B5552F;--neutral:#AEB9B0;--on:#FFFFFF;--ink:#1F2D24;--mute:#5E6B62;--f:"Hanken Grotesk","Noto Sans TC",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--sea)}
-body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{margin:0;line-height:1.1;font-weight:700}
 .band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin-inline:auto}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+:focus-visible{outline:2px solid var(--grow);outline-offset:2px}
 .btn{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:600}
-.btn.main{background:var(--sky);color:var(--sea);border-color:var(--sky)}
+.btn.main{background:var(--grow);color:var(--on);border-color:var(--grow)}
 .btn:disabled{opacity:.4;cursor:default}
 .mute{color:var(--mute)}
 .num{font-variant-numeric:tabular-nums}
@@ -32,14 +32,14 @@ button{cursor:pointer}
 <body>
 
 <style>
-.top{display:flex;align-items:center;gap:12px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--sea);z-index:5}
+.top{display:flex;align-items:center;gap:12px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;margin-right:auto;background:none;border:0;padding:0;min-height:44px}
 .brand svg{width:30px;height:30px}
 .top .btn{padding:0 14px;font-size:14px}
 </style>
 <header class="top">
   <button class="brand" id="home" type="button" aria-label="回到首頁">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 Q12 24 17 8 Q21 18 29 26" fill="none" stroke="#8fd3ff" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="8" r="3" fill="#ff5c8a"/></svg>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 Q12 24 17 8 Q21 18 29 26" fill="none" stroke="#2A7353" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="8" r="3" fill="#B5552F"/></svg>
     <span>自由跑道</span>
   </button>
   <button class="btn" id="undo" type="button" hidden>復原</button>
@@ -54,7 +54,7 @@ button{cursor:pointer}
 .lede{font-size:17px;color:var(--mute);max-width:34em;margin:18px 0 22px}
 .qs{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px}
 .qs li{display:flex;gap:12px;align-items:baseline}
-.qs li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--sky);transform:translateY(-2px)}
+.qs li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--grow);transform:translateY(-2px)}
 .go{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .go .btn.main{min-height:54px;padding:0 30px;font-size:17px}
 .fine{font-size:14px;color:var(--mute);margin-top:14px}
@@ -82,23 +82,23 @@ button{cursor:pointer}
   <figure class="pic" style="margin:0">
     <svg viewBox="-10 -40 640 380" role="img" aria-label="範例資產曲線：30 歲開始投資，60 歲退休時達到高峰，之後逐年提領到 90 歲用完">
       <defs>
-        <linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff" stop-opacity=".55"/><stop offset="1" stop-color="#8fd3ff" stop-opacity=".04"/></linearGradient>
-        <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5c8a" stop-opacity=".5"/><stop offset="1" stop-color="#ff5c8a" stop-opacity=".04"/></linearGradient>
+        <linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A7353" stop-opacity=".35"/><stop offset="1" stop-color="#2A7353" stop-opacity=".03"/></linearGradient>
+        <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B5552F" stop-opacity=".32"/><stop offset="1" stop-color="#B5552F" stop-opacity=".03"/></linearGradient>
       </defs>
-      <g stroke="rgba(143,211,255,.14)"><line x1="0" y1="300" x2="600" y2="300"/><line x1="0" y1="200" x2="600" y2="200"/><line x1="0" y1="100" x2="600" y2="100"/></g>
+      <g stroke="rgba(31,45,36,.08)"><line x1="0" y1="300" x2="600" y2="300"/><line x1="0" y1="200" x2="600" y2="200"/><line x1="0" y1="100" x2="600" y2="100"/></g>
       <path fill="url(#gA)" d="M0,300 L0,288.7 L30,277.8 L60,264.8 L90,249.4 L120,231.1 L150,209.4 L170,192.7 L190,174 L210,153 L230,129.4 L250,103 L270,73.5 L290,40.3 L300,22.2 L300,300Z"/>
-      <path fill="none" stroke="#8fd3ff" stroke-width="3.5" stroke-linejoin="round" d="M0,288.7 L30,277.8 L60,264.8 L90,249.4 L120,231.1 L150,209.4 L170,192.7 L190,174 L210,153 L230,129.4 L250,103 L270,73.5 L290,40.3 L300,22.2"/>
+      <path fill="none" stroke="#2A7353" stroke-width="3.5" stroke-linejoin="round" d="M0,288.7 L30,277.8 L60,264.8 L90,249.4 L120,231.1 L150,209.4 L170,192.7 L190,174 L210,153 L230,129.4 L250,103 L270,73.5 L290,40.3 L300,22.2"/>
       <path fill="url(#gB)" d="M300,300 L300,22.2 L330,25.3 L360,31.6 L390,41.8 L420,56.7 L450,77 L480,103.8 L500,125.8 L520,151.5 L540,181.3 L560,215.6 L580,255 L600,300Z"/>
-      <path fill="none" stroke="#ff5c8a" stroke-width="3.5" stroke-linejoin="round" d="M300,22.2 L330,25.3 L360,31.6 L390,41.8 L420,56.7 L450,77 L480,103.8 L500,125.8 L520,151.5 L540,181.3 L560,215.6 L580,255 L600,300"/>
-      <line x1="300" y1="22" x2="300" y2="300" stroke="#fff" stroke-opacity=".35" stroke-dasharray="4 5"/>
-      <circle cx="300" cy="22.2" r="7" fill="#0a2540" stroke="#fff" stroke-width="3"/>
-      <g font-family="Hanken Grotesk, Noto Sans TC, sans-serif" fill="#a7bfd6" font-size="15">
+      <path fill="none" stroke="#B5552F" stroke-width="3.5" stroke-linejoin="round" d="M300,22.2 L330,25.3 L360,31.6 L390,41.8 L420,56.7 L450,77 L480,103.8 L500,125.8 L520,151.5 L540,181.3 L560,215.6 L580,255 L600,300"/>
+      <line x1="300" y1="22" x2="300" y2="300" stroke="#1F2D24" stroke-opacity=".3" stroke-dasharray="4 5"/>
+      <circle cx="300" cy="22.2" r="7" fill="#fff" stroke="#1F2D24" stroke-width="3"/>
+      <g font-family="Hanken Grotesk, Noto Sans TC, sans-serif" fill="#5E6B62" font-size="15">
         <text x="0" y="326">30 歲</text><text x="300" y="326" text-anchor="middle">60 歲退休</text><text x="600" y="326" text-anchor="end">90 歲</text>
-        <text x="120" y="270" fill="#8fd3ff" font-weight="600">累積期</text><text x="470" y="270" fill="#ff5c8a" font-weight="600">退休後</text>
+        <text x="120" y="270" fill="#2A7353" font-weight="600">累積期</text><text x="470" y="270" fill="#B5552F" font-weight="600">退休後</text>
       </g>
       <g transform="translate(300 -18)">
-        <rect x="-104" y="-22" width="208" height="38" rx="19" fill="#ff5c8a"/>
-        <text y="4" text-anchor="middle" font-family="Hanken Grotesk, Noto Sans TC, sans-serif" font-size="17" font-weight="700" fill="#0a2540">每年需要 5.9% · 2,466 萬</text>
+        <rect x="-104" y="-22" width="208" height="38" rx="19" fill="#B5552F"/>
+        <text y="4" text-anchor="middle" font-family="Hanken Grotesk, Noto Sans TC, sans-serif" font-size="17" font-weight="700" fill="#fff">每年需要 5.9% · 2,466 萬</text>
       </g>
     </svg>
     <figcaption class="tag">範例：30 歲、已有 100 萬、每月投入 2 萬、退休後每月花 4 萬</figcaption>
@@ -108,21 +108,21 @@ button{cursor:pointer}
 <style>
 #wiz{max-width:640px;margin-inline:auto;min-height:calc(100vh - 70px)}
 .bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--sky);transition:width .3s}
+.bar i{display:block;height:100%;background:var(--grow);transition:width .3s}
 .cnt{font-size:14px;color:var(--mute);margin:10px 0 28px}
 #wq{font-size:clamp(28px,4vw,38px);margin-bottom:24px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
 .seg button{min-height:38px;padding:0 16px;border-radius:999px;border:0;background:transparent;color:var(--mute);font-weight:600;font-size:14px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--sea)}
-.big{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--sky);max-width:360px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--on)}
+.big{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--grow);max-width:360px}
 .big input{width:100%;background:transparent;border:0;font-size:clamp(40px,7vw,56px);font-weight:600;padding:4px 0;outline:none}
 .big span{color:var(--mute);font-size:18px;flex:none}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
 .pair label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
 .pair .big input{font-size:clamp(30px,5vw,40px)}
-#wlive{color:var(--sky);font-weight:600;min-height:1.6em;margin:16px 0 4px}
+#wlive{color:var(--grow);font-weight:600;min-height:1.6em;margin:16px 0 4px}
 #whelp{color:var(--mute);font-size:15px}
-#werr{color:var(--pink);font-size:15px;min-height:1.4em}
+#werr{color:var(--spend);font-size:15px;min-height:1.4em}
 .nav{display:flex;gap:12px;margin-top:24px}
 .nav .btn.main{min-width:130px}
 input[type=number]{-moz-appearance:textfield}
@@ -147,21 +147,21 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 #res.on{display:block}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
 .seg button{min-height:38px;padding:0 16px;border-radius:999px;border:0;background:transparent;color:var(--mute);font-weight:600;font-size:14px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--sea)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--on)}
 .go{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 input[type=number]{-moz-appearance:textfield}
 input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.smp{font-size:13px;color:var(--pink);margin:-8px 0 14px}
+.smp{font-size:13px;color:var(--spend);margin:-8px 0 14px}
 .s1{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-.ctl{background:var(--deep);border-radius:20px;padding:20px;position:sticky;top:84px}
+.ctl{background:var(--panel);border:1px solid var(--line);box-shadow:0 1px 2px rgba(31,45,36,.04),0 8px 24px rgba(31,45,36,.06);border-radius:20px;padding:20px;position:sticky;top:84px}
 .ctl h3{font-size:15px;color:var(--mute);font-weight:500;margin-bottom:14px}
 .f{margin-bottom:18px}
 .f .h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:15px}
 .f .h b{font-size:17px}
-.mini{display:flex;align-items:center;gap:4px;background:var(--sea2);border-radius:10px;padding:0 10px;height:40px;width:132px}
+.mini{display:flex;align-items:center;gap:4px;background:var(--well);border-radius:10px;padding:0 10px;height:40px;width:132px}
 .mini input{width:100%;background:transparent;border:0;text-align:right;font-weight:600;font-size:16px;outline:none}
 .mini span{font-size:13px;color:var(--mute);flex:none}
-input[type=range]{width:100%;height:28px;accent-color:var(--sky);margin:0}
+input[type=range]{width:100%;height:28px;accent-color:var(--grow);margin:0}
 .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
 details.adv{border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
 details.adv summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
@@ -169,14 +169,14 @@ details.adv summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;
 .priv{font-size:13px;color:var(--mute);margin:14px 0 0}
 .hd{font-size:clamp(17px,2vw,20px);color:var(--mute);font-weight:400}
 .rate{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin:6px 0 4px}
-#rbig{font-size:clamp(76px,12vw,148px);font-weight:300;line-height:.9;letter-spacing:-.03em;color:var(--sky)}
+#rbig{font-size:clamp(76px,12vw,148px);font-weight:300;line-height:.9;letter-spacing:-.03em;color:var(--grow)}
 #rbig small{font-size:.38em;font-weight:400}
 #rgrade{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:700;font-size:15px;margin-bottom:12px}
 #rsub{color:var(--mute);margin:8px 0 18px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:8px 0}
 .chart{position:relative;margin-top:8px}
 #cv{width:100%;height:clamp(240px,32vw,360px);display:block;touch-action:pan-y}
-#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--sea);border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.4;white-space:nowrap;transform:translate(-50%,-110%);top:0;left:0}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--on);border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.4;white-space:nowrap;transform:translate(-50%,-110%);top:0;left:0}
 #cnote{font-size:15px;margin-top:6px}
 @media(max-width:900px){.s1{grid-template-columns:1fr}.ctl{position:static;order:2}}
 </style>
@@ -236,7 +236,7 @@ details.adv summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;
 </section>
 
 <style>
-.s2{background:var(--deep)}
+.s2{background:var(--band)}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,36px)}
 .fig .k{color:var(--mute);font-size:15px}
 .fig .v{font-size:clamp(30px,3.6vw,44px);font-weight:600;line-height:1.15;margin:4px 0}
@@ -248,7 +248,7 @@ details.adv summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;
 .s2 h2{font-size:clamp(24px,3vw,32px);margin:44px 0 6px}
 #gtext{color:var(--mute);margin:0 0 10px}
 .axis{position:relative;height:206px;margin:0 10px}
-.axis .tr{position:absolute;left:0;right:0;top:92px;height:4px;border-radius:2px;background:linear-gradient(90deg,#8fd3ff33,#ff5c8a66)}
+.axis .tr{position:absolute;left:0;right:0;top:92px;height:4px;border-radius:2px;background:linear-gradient(90deg,#2A735333,#B5552F66)}
 .mk{position:absolute;transform:translateX(-50%);text-align:center;font-size:13px;line-height:1.3;color:var(--mute);white-space:nowrap}
 .mk::before{content:"";position:absolute;left:50%;width:1px;background:var(--line)}
 .mk.r1{top:108px}.mk.r1::before{top:-14px;height:12px}
@@ -257,8 +257,8 @@ details.adv summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;
 .mk.l{transform:none}.mk.l::before{left:0}.mk.r{transform:translateX(-100%)}.mk.r::before{left:auto;right:0}
 .pin{position:absolute;top:96px;width:12px;height:12px;border-radius:50%;background:var(--mute);transform:translate(-50%,-50%)}
 .tg{position:absolute;top:0;transform:translateX(-50%);text-align:center}
-.tg span{display:inline-block;background:var(--pink);color:var(--sea);font-weight:700;border-radius:12px;padding:6px 12px;font-size:14px;line-height:1.3;white-space:nowrap}
-.tg::after{content:"";display:block;margin:0 auto;width:2px;height:60px;background:var(--pink)}
+.tg span{display:inline-block;background:var(--spend);color:var(--on);font-weight:700;border-radius:12px;padding:6px 12px;font-size:14px;line-height:1.3;white-space:nowrap}
+.tg::after{content:"";display:block;margin:0 auto;width:2px;height:60px;background:var(--spend)}
 .tg.l{transform:none}.tg.l::after{margin:0}.tg.r{transform:translateX(-100%)}.tg.r::after{margin:0 0 0 auto}
 .tick{position:absolute;top:182px;font-size:12px;color:var(--mute);transform:translateX(-50%)}
 .src{font-size:13px;color:var(--mute);margin-top:8px}
@@ -268,8 +268,8 @@ details.adv summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;
   <div class="wrap">
     <div class="figs">
       <div class="fig"><div class="k">退休那天要有</div><div class="v num" id="f-cap">—</div>
-        <div class="split"><i id="f-put" style="background:#a7bfd6"></i><i id="f-gain" style="background:var(--sky)"></i></div>
-        <div class="legend"><span><i class="dot" style="background:#a7bfd6"></i>自己投入 <b class="num" id="f-putv"></b></span><span><i class="dot" style="background:var(--sky)"></i>投資獲利 <b class="num" id="f-gainv"></b></span></div>
+        <div class="split"><i id="f-put" style="background:var(--neutral)"></i><i id="f-gain" style="background:var(--grow)"></i></div>
+        <div class="legend"><span><i class="dot" style="background:var(--neutral)"></i>自己投入 <b class="num" id="f-putv"></b></span><span><i class="dot" style="background:var(--grow)"></i>投資獲利 <b class="num" id="f-gainv"></b></span></div>
       </div>
       <div class="fig"><div class="k">退休那年每月要花</div><div class="v num" id="f-spend">—</div><div class="d" id="f-spendd"></div></div>
       <div class="fig"><div class="k">財務自由那一年</div><div class="v num" id="f-year">—</div><div class="d" id="f-yeard"></div></div>
@@ -288,9 +288,9 @@ details.adv summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;
 .refrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin:12px 0 24px}
 .refrow label{color:var(--mute)}
 .refrow input{width:min(320px,100%)}
-#refv{font-size:28px;font-weight:600;color:var(--sky)}
+#refv{font-size:28px;font-weight:600;color:var(--grow)}
 .levs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
-.lev{border-top:2px solid var(--sky);padding-top:14px;display:flex;flex-direction:column}
+.lev{border-top:2px solid var(--grow);padding-top:14px;display:flex;flex-direction:column}
 .lev .k{color:var(--mute);font-size:15px}
 .lev .v{font-size:clamp(26px,3vw,34px);font-weight:600;margin:2px 0}
 .lev .d{font-size:14px;color:var(--mute);min-height:2.6em}
@@ -298,7 +298,7 @@ details.adv summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;
 .lev .bars div{display:grid;grid-template-columns:3.2em minmax(0,1fr);align-items:center;gap:6px}
 .lev .bars i{display:block;height:8px;border-radius:4px}
 .lev .btn{margin-top:auto;align-self:flex-start;min-height:40px;font-size:14px}
-.lev.bad{border-color:var(--pink)}
+.lev.bad{border-color:var(--spend)}
 @media(max-width:900px){.levs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.levs{grid-template-columns:1fr}}
 </style>
@@ -316,12 +316,12 @@ details.adv summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;
 </section>
 
 <style>
-.s4{background:var(--deep)}
+.s4{background:var(--band)}
 .s4 .cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 .s4 h2{font-size:22px;margin-bottom:12px}
 .s4 ul{margin:0;padding-left:1.2em;display:grid;gap:8px;color:var(--mute);font-size:15px}
 .s4 li b{color:var(--ink);font-weight:600}
-.s4 a{color:var(--sky)}
+.s4 a{color:var(--grow)}
 .foot{font-size:13px;color:var(--mute);margin-top:32px;border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:820px){.s4 .cols{grid-template-columns:1fr}}
 </style>
@@ -357,21 +357,21 @@ details.adv summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;
 </main>
 
 <style>
-#sh{position:fixed;inset:0;background:rgba(4,14,26,.78);z-index:20;display:grid;place-items:center;padding:16px}
-.dlg{background:var(--sea2);border-radius:20px;width:min(560px,100%);max-height:calc(100% - 16px);overflow:auto;padding:20px}
+#sh{position:fixed;inset:0;background:rgba(31,45,36,.45);z-index:20;display:grid;place-items:center;padding:16px}
+.dlg{background:var(--panel);border:1px solid var(--line);box-shadow:0 24px 64px rgba(31,45,36,.18);border-radius:20px;width:min(560px,100%);max-height:calc(100% - 16px);overflow:auto;padding:20px}
 .dlg .hd2{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .dlg h2{font-size:20px}
 .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:20px}
 .opts{display:grid;gap:12px;margin-bottom:14px}
 .sw{display:flex;gap:10px;flex-wrap:wrap}
 .sw button{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:14px}
-.sw button i{width:18px;height:18px;border-radius:50%;border:2px solid #fff3}
+.sw button i{width:18px;height:18px;border-radius:50%;border:2px solid rgba(31,45,36,.15)}
 .sw button[aria-pressed=true]{border-color:var(--ink)}
 .chk{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px}
-.chk input{width:20px;height:20px;accent-color:var(--sky)}
-#shimg{width:100%;border-radius:12px;display:block;background:#0003}
+.chk input{width:20px;height:20px;accent-color:var(--grow)}
+#shimg{width:100%;border-radius:12px;display:block;background:rgba(31,45,36,.06)}
 .warn{font-size:13px;color:var(--mute);margin:10px 0}
-#shmsg{font-size:14px;color:var(--sky);min-height:1.4em;margin:8px 0 0}
+#shmsg{font-size:14px;color:var(--grow);min-height:1.4em;margin:8px 0 0}
 </style>
 <div id="sh" hidden role="dialog" aria-modal="true" aria-labelledby="shh">
   <div class="dlg">
@@ -635,12 +635,12 @@ function syncControls() {
 
 // ---------- grading & benchmarks ----------
 const GRADES = [
-  [0.03, '很輕鬆', '定存加上債券，大概就能做到。', '#8fd3ff'],
-  [0.05, '穩健可行', '保守的股債配置就有機會達成。', '#8fd3ff'],
-  [0.07, '合理範圍', '在股債平衡、長期持有能期待的範圍內。', '#8fd3ff'],
-  [0.09, '偏積極', '需要以股票為主，也要撐得住較大的波動。', '#ffd2df'],
-  [0.12, '很有挑戰', '接近美股大盤過去的長期表現，未來不保證做得到。', '#ff9db8'],
-  [Infinity, '不太實際', '超過多數市場的長期表現，建議調整下方的條件。', '#ff5c8a'],
+  [0.03, '很輕鬆', '定存加上債券，大概就能做到。', '#D7EDDF'],
+  [0.05, '穩健可行', '保守的股債配置就有機會達成。', '#C3E3CF'],
+  [0.07, '合理範圍', '在股債平衡、長期持有能期待的範圍內。', '#AFD8BF'],
+  [0.09, '偏積極', '需要以股票為主，也要撐得住較大的波動。', '#F5DFCF'],
+  [0.12, '很有挑戰', '接近美股大盤過去的長期表現，未來不保證做得到。', '#EEC3A6'],
+  [Infinity, '不太實際', '超過多數市場的長期表現，建議調整下方的條件。', '#E6A383'],
 ];
 const BENCH = [
   ['臺銀定存', 0.017], ['股六債四', 0.07], ['全球股市', 0.08], ['S&P 500', 0.115], ['0050', 0.131],
@@ -656,7 +656,7 @@ function axisRender(r, state) {
   items.forEach((it, i) => { const p = pos(it[1]); html += `<i class="pin" style="left:${p}%"></i><div class="mk r${i % 2 + 1}${side(p)}" style="left:${p}%">${it[0]}<b class="num">${pct(it[1])}</b></div>`; });
   const tp = pos(target);
   const tl = state === 'unreachable' ? '超過 50%' : pct(target);
-  html += `<i class="pin" style="left:${tp}%;background:var(--pink);width:16px;height:16px"></i><div class="tg${side(tp)}" style="left:${tp}%"><span>你的目標 ${tl}</span></div>`;
+  html += `<i class="pin" style="left:${tp}%;background:var(--spend);width:16px;height:16px"></i><div class="tg${side(tp)}" style="left:${tp}%"><span>你的目標 ${tl}</span></div>`;
   $('#axis').innerHTML = html;
 }
 
@@ -676,22 +676,22 @@ function draw() {
   const y = v => pt + (1 - v / top) * (H - pt - pb);
   const line = arr => arr.map((p, i) => (i ? 'L' : 'M') + x(p.age).toFixed(1) + ',' + y(p.val).toFixed(1)).join('');
   const area = arr => line(arr) + `L${x(arr[arr.length - 1].age).toFixed(1)},${y(0)}L${x(arr[0].age).toFixed(1)},${y(0)}Z`;
-  let g = `<defs><linearGradient id="ca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff" stop-opacity=".45"/><stop offset="1" stop-color="#8fd3ff" stop-opacity=".03"/></linearGradient><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5c8a" stop-opacity=".45"/><stop offset="1" stop-color="#ff5c8a" stop-opacity=".03"/></linearGradient></defs>`;
-  for (let v = 0; v <= top + 1e-6; v += stp) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(143,211,255,.12)"/><text x="${pl - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="#a7bfd6">${money(v)}</text>`;
+  let g = `<defs><linearGradient id="ca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A7353" stop-opacity=".3"/><stop offset="1" stop-color="#2A7353" stop-opacity=".03"/></linearGradient><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B5552F" stop-opacity=".3"/><stop offset="1" stop-color="#B5552F" stop-opacity=".03"/></linearGradient></defs>`;
+  for (let v = 0; v <= top + 1e-6; v += stp) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(31,45,36,.08)"/><text x="${pl - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="#5E6B62">${money(v)}</text>`;
   const ticks = new Set([m.age, m.ret, m.life]);
   for (let a = Math.ceil((m.age + 1) / 10) * 10; a < m.life; a += 10) if ([...ticks].every(t => Math.abs(x(t) - x(a)) > 44)) ticks.add(a);
-  for (const a of ticks) g += `<text x="${x(a)}" y="${H - 8}" text-anchor="${a === m.age ? 'start' : a === m.life ? 'end' : 'middle'}" font-size="12" fill="${a === m.ret ? '#fff' : '#a7bfd6'}">${a} 歲</text>`;
-  g += `<path d="${area(ser.acc)}" fill="url(#ca)"/><path d="${line(ser.acc)}" fill="none" stroke="#8fd3ff" stroke-width="3" stroke-linejoin="round"/>`;
-  g += `<path d="${area(ser.dec)}" fill="url(#cb)"/><path d="${line(ser.dec)}" fill="none" stroke="#ff5c8a" stroke-width="3" stroke-linejoin="round"/>`;
+  for (const a of ticks) g += `<text x="${x(a)}" y="${H - 8}" text-anchor="${a === m.age ? 'start' : a === m.life ? 'end' : 'middle'}" font-size="12" fill="${a === m.ret ? '#1F2D24' : '#5E6B62'}" font-weight="${a === m.ret ? 600 : 400}">${a} 歲</text>`;
+  g += `<path d="${area(ser.acc)}" fill="url(#ca)"/><path d="${line(ser.acc)}" fill="none" stroke="#2A7353" stroke-width="3" stroke-linejoin="round"/>`;
+  g += `<path d="${area(ser.dec)}" fill="url(#cb)"/><path d="${line(ser.dec)}" fill="none" stroke="#B5552F" stroke-width="3" stroke-linejoin="round"/>`;
   const px = x(m.ret), py = y(ser.capital);
-  g += `<line x1="${px}" x2="${px}" y1="${py}" y2="${y(0)}" stroke="#fff" stroke-opacity=".35" stroke-dasharray="4 5"/><circle cx="${px}" cy="${py}" r="6" fill="#0a2540" stroke="#fff" stroke-width="2.5"/>`;
+  g += `<line x1="${px}" x2="${px}" y1="${py}" y2="${y(0)}" stroke="#1F2D24" stroke-opacity=".3" stroke-dasharray="4 5"/><circle cx="${px}" cy="${py}" r="6" fill="#fff" stroke="#1F2D24" stroke-width="2.5"/>`;
   const lab = `退休 ${m.ret} 歲 · ${money(ser.capital)}`;
   const lx = Math.min(W - pr - 80, Math.max(pl + 80, px));
-  g += `<text x="${lx}" y="${Math.max(16, py - 14)}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" stroke="#0a2540" stroke-width="5" paint-order="stroke">${lab}</text>`;
+  g += `<text x="${lx}" y="${Math.max(16, py - 14)}" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2D24" stroke="#F5F7F2" stroke-width="5" paint-order="stroke">${lab}</text>`;
   const last = ser.dec[ser.dec.length - 1];
   const endTxt = ser.out ? `${ser.out} 歲用完` : (mode === 'sell' && cat === 'need' && cur.state === 'ok') ? `${m.life} 歲剛好用完` : `${m.life} 歲還有 ${money(last.val)}`;
-  g += `<circle cx="${x(last.age)}" cy="${y(last.val)}" r="5" fill="#ff5c8a"/><text x="${x(last.age) - 8}" y="${Math.min(y(last.val) - 10, y(0) - 10)}" text-anchor="end" font-size="13" font-weight="700" fill="#ff5c8a" stroke="#0a2540" stroke-width="5" paint-order="stroke">${endTxt}</text>`;
-  g += `<line id="hx" y1="${pt}" y2="${y(0)}" stroke="#fff" stroke-opacity=".5" visibility="hidden"/><rect x="${pl}" y="0" width="${W - pl - pr}" height="${H}" fill="transparent" id="hz"/>`;
+  g += `<circle cx="${x(last.age)}" cy="${y(last.val)}" r="5" fill="#B5552F"/><text x="${x(last.age) - 8}" y="${Math.min(y(last.val) - 10, y(0) - 10)}" text-anchor="end" font-size="13" font-weight="700" fill="#B5552F" stroke="#F5F7F2" stroke-width="5" paint-order="stroke">${endTxt}</text>`;
+  g += `<line id="hx" y1="${pt}" y2="${y(0)}" stroke="#1F2D24" stroke-opacity=".4" visibility="hidden"/><rect x="${pl}" y="0" width="${W - pl - pr}" height="${H}" fill="transparent" id="hz"/>`;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.innerHTML = g;
   const tip = $('#tip');
@@ -730,9 +730,9 @@ function render() {
   const big = $('#rbig');
   if (q.state === 'unreachable') big.innerHTML = '&gt;50<small>%</small>';
   else big.innerHTML = (rNeed * 100).toFixed(1) + '<small>%</small>';
-  big.style.color = q.state === 'unreachable' || rNeed > 0.09 ? 'var(--pink)' : 'var(--sky)';
+  big.style.color = q.state === 'unreachable' || rNeed > 0.09 ? 'var(--spend)' : 'var(--grow)';
   const gr = q.state === 'unreachable' ? GRADES[5] : GRADES.find(g => rNeed <= g[0] + 1e-9);
-  const gEl = $('#rgrade'); gEl.textContent = gr[1]; gEl.style.background = gr[3]; gEl.style.color = '#0a2540';
+  const gEl = $('#rgrade'); gEl.textContent = gr[1]; gEl.style.background = gr[3]; gEl.style.color = 'var(--ink)';
   const subs = {
     covered: '退休後的固定收入已經夠支付每月支出，不必靠投資提領。',
     free: `就算報酬率是 0%，你存下的錢也夠用到 ${S.life} 歲。`,
@@ -745,7 +745,7 @@ function render() {
   const sr = Core.series(m, R / 100);
   let note;
   if (cat === 'ref' || q.state === 'unreachable') note = sr.out ? `如果每年只有 ${R}%，退休時會有 ${money(sr.capital)}，錢在 ${sr.out} 歲用完，比目標早 ${S.life - sr.out} 年。` : `如果每年有 ${R}%，退休時會有 ${money(sr.capital)}，到 ${S.life} 歲還剩 ${money(sr.end)}。`;
-  else note = `藍色是累積期，粉紅是退休後。滑過曲線可以看每一年的資產，以及約等於今天多少錢。`;
+  else note = `綠色是累積期，橘色是退休後。滑過曲線可以看每一年的資產，以及約等於今天多少錢。`;
   $('#cnote').textContent = note;
 
   // figures (at required rate)
@@ -782,7 +782,7 @@ function render() {
     const mx = Math.max(1, l.a ?? 0, l.b);
     const same = has && (l.f === 'ret' ? l.a === l.b : l.f === 'pas' ? l.a <= l.b : Math.abs(l.a - l.b) < 500);
     return `<div class="lev${has ? '' : ' bad'}"><div class="k">${l.k}</div><div class="v num">${l.v}</div><div class="d">${l.d}</div>
-      ${has ? `<div class="bars"><div><span>現在</span><i style="width:${l.b / mx * 100}%;background:#a7bfd6"></i></div><div><span>${R}% 時</span><i style="width:${l.a / mx * 100}%;background:var(--sky)"></i></div></div>` : ''}
+      ${has ? `<div class="bars"><div><span>現在</span><i style="width:${l.b / mx * 100}%;background:var(--neutral)"></i></div><div><span>${R}% 時</span><i style="width:${l.a / mx * 100}%;background:var(--grow)"></i></div></div>` : ''}
       ${has && !same ? `<button class="btn" type="button" data-i="${i}">套用這個數字</button>` : ''}</div>`;
   }).join('');
   $('#levs').onclick = e => {
@@ -798,11 +798,11 @@ function render() {
 
 // ---------- share image ----------
 const THEMES = [
-  { id: 'sea', n: '深海', bg: '#0a2540', ink: '#ffffff', mute: '#a7bfd6', a: '#8fd3ff', b: '#ff5c8a', grid: 'rgba(143,211,255,.15)' },
-  { id: 'paper', n: '白紙', bg: '#ffffff', ink: '#0a2540', mute: '#5b7089', a: '#1240e0', b: '#ff5c8a', grid: 'rgba(10,37,64,.1)' },
-  { id: 'coral', n: '珊瑚', bg: '#ff5c8a', ink: '#0a2540', mute: '#5a1f33', a: '#0a2540', b: '#ffffff', grid: 'rgba(10,37,64,.15)' },
+  { id: 'sage', n: '綠野', bg: '#F5F7F2', ink: '#1F2D24', mute: '#5E6B62', a: '#2A7353', b: '#B5552F', on: '#ffffff', grid: 'rgba(31,45,36,.1)' },
+  { id: 'paper', n: '白紙', bg: '#ffffff', ink: '#0a2540', mute: '#5b7089', a: '#1240e0', b: '#ff5c8a', on: '#ffffff', grid: 'rgba(10,37,64,.1)' },
+  { id: 'coral', n: '珊瑚', bg: '#ff5c8a', ink: '#0a2540', mute: '#5a1f33', a: '#0a2540', b: '#ffffff', on: '#0a2540', grid: 'rgba(10,37,64,.15)' },
 ];
-let shO = 'p', shT = 'sea', shHide = false, shBlob = null;
+let shO = 'p', shT = 'sage', shHide = false, shBlob = null;
 $('#sht').innerHTML = THEMES.map(t => `<button type="button" data-v="${t.id}"><i style="background:${t.bg};box-shadow:inset -6px 0 0 ${t.b}"></i>${t.n}</button>`).join('');
 const FONT = '"Hanken Grotesk","Noto Sans TC",sans-serif';
 function shareCanvas() {
@@ -833,10 +833,10 @@ function shareCanvas() {
   const rl = q.state === 'unreachable' ? '>50%' : pct(r);
   const bh = P ? 150 : 104, bw = Math.min(colW, P ? 920 : 520);
   g.fillStyle = t.b; g.beginPath(); if (g.roundRect) g.roundRect(tx, y, bw, bh, 24); else g.rect(tx, y, bw, bh); g.fill();
-  txt('退休前每年需要', tx + 30, y + (P ? 58 : 42), P ? 32 : 24, 600, t.bg === '#ff5c8a' ? '#0a2540' : t.bg);
+  txt('退休前每年需要', tx + 30, y + (P ? 58 : 42), P ? 32 : 24, 600, t.on);
   const grade = (q.state === 'unreachable' ? GRADES[5] : GRADES.find(gg => r <= gg[0] + 1e-9))[1];
-  txt(grade, tx + 30, y + (P ? 112 : 80), P ? 30 : 22, 400, t.bg === '#ff5c8a' ? '#0a2540' : t.bg);
-  g.font = `300 ${P ? 112 : 80}px ${FONT}`; g.fillStyle = t.bg === '#ff5c8a' ? '#0a2540' : t.bg; g.textAlign = 'right';
+  txt(grade, tx + 30, y + (P ? 112 : 80), P ? 30 : 22, 400, t.on);
+  g.font = `300 ${P ? 112 : 80}px ${FONT}`; g.fillStyle = t.on; g.textAlign = 'right';
   g.fillText(rl, tx + bw - 30, y + (P ? 118 : 84)); g.textAlign = 'left';
   // chart
   const cx0 = P ? pad : 680, cx1 = W - pad, cy0 = P ? y + bh + 70 : 90, cy1 = P ? H - 170 : H - 110;
