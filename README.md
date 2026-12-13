@@ -1,41 +1,43 @@
 # Retirement-Calculation
 
-自由跑道：FIRE 財務自由報酬率試算器。
+自由跑道 (Freedom Runway): a FIRE (Financial Independence, Retire Early) return calculator.
 
-回答七個問題（也可以跳過，直接在結果頁調整），算出要在想要的年齡退休，退休前的投資組合每年需要多少年化報酬率。
+Answer seven questions, or skip them and adjust everything on the results page. The calculator works out the annualized return your portfolio needs before retirement to retire at the age you want.
 
-線上版本（啟用 GitHub Pages 後）：https://wei0608.github.io/Retirement-Calculation/
+Live site (once GitHub Pages is enabled): https://wei0608.github.io/Retirement-Calculation/
 
-## 功能
+The interface is in Traditional Chinese.
 
-- 七題問答：目前年齡、退休年齡、現金與投資資產、每月投入、退休後支出、其他收入、錢要撐到幾歲。每題都會即時提示換算結果。
-- 結果頁可以即時調整所有條件：退休年齡、每月投入、每月支出都有拉桿，其餘欄位直接輸入。
-- 兩種退休模式：「提領本金」到預期壽命剛好用完；「保本，只花收益」讓本金的購買力不減。
-- 一生資產曲線：滑過曲線可以看每一年的資產，以及約等於今天的多少錢。也可以切換成「如果只有 X%」，看錢會在幾歲用完。
-- 難易度分析：把需要的報酬率和定存、股六債四、全球股市、S&P 500、0050 的歷史報酬放在同一條刻度上比較。
-- 調整條件：在你假設的報酬率下，算出最早可退休年齡、每月最多能花、每月至少要投入、需要的其他收入，可以一鍵套用。
-- 分享圖：直式（IG）或橫式（LINE／FB）、三種配色，可以選擇不顯示金額，能下載或複製。
-- 支援 TWD 和 USD，可以復原，填過的數字會存在瀏覽器的 localStorage（不會上傳）。
+## Features
 
-## 計算方法
+- **Seven-question Q&A:** current age, retirement age, cash and invested assets, monthly contribution, monthly spending in retirement, other retirement income, and how long the money must last. Each question shows a live hint, such as the total you will contribute.
+- **Live results page:** every input can be changed on the results page. Retirement age, monthly contribution and monthly spending have sliders; the other fields take typed values.
+- **Two retirement modes:** "spend down principal" uses the money up exactly at the chosen age; "preserve principal, spend only returns" keeps the portfolio's purchasing power intact.
+- **Lifetime asset curve:** hover over the curve to see the balance at each age and its value in today's money. You can also switch to "what if I only get X%" to see the age at which the money runs out.
+- **Difficulty check:** places the required return on one scale next to historical returns for bank deposits, a 60/40 portfolio, global stocks, the S&P 500 and Taiwan's 0050 ETF.
+- **What to adjust:** at a return you choose, shows the earliest retirement age, the most you could spend each month, the least you need to invest each month and the other income you would need. Each can be applied with one click.
+- **Share image:** portrait (Instagram) or landscape (LINE/Facebook), three color themes, an option to hide amounts, plus download and copy.
+- **Other:** TWD and USD, undo, and inputs saved in the browser's localStorage (nothing is uploaded).
 
-- 用二分搜尋找出最低的退休前年化報酬率，讓資產剛好撐到設定的年齡。
-- 支出與退休後收入用今天的幣值填，先依通膨換算到退休那年，退休後每年再隨通膨調升。
-- 每月投入在月底存入、按月複利（可設定每年調升比例）；退休後每年年初一次提領。
-- 現金／定存只用現金利率成長（預設 1%）；退休後現金與投資依金額加權計算報酬。
-- 退休後的投資報酬率取「退休前報酬率」和「退休後報酬上限」（預設 4%）兩者較低的那個。
-- 固定報酬試算，沒有納入市場波動和報酬順序風險；報酬率是稅前、費用前，未計匯率。
+## How it calculates
 
-## 部署
+- A binary search finds the lowest annualized pre-retirement return that makes the assets last exactly to the chosen age.
+- Spending and other retirement income are entered in today's money. They are inflated to the retirement year, then rise with inflation every year after retirement.
+- Monthly contributions are made at the end of each month and compound monthly; an optional yearly increase can be set. After retirement, each year's spending is withdrawn once at the start of the year.
+- Cash and deposits grow only at the cash rate (1% by default). After retirement, cash and investments are combined using a value-weighted return.
+- The post-retirement investment return is the lower of the pre-retirement return and the post-retirement cap (4% by default).
+- Returns are fixed: there is no market volatility and no sequence-of-returns risk. Returns are before tax and fees, and exchange rates are not modeled.
 
-整個工具只有一個 `index.html`，沒有建置步驟。
+## Deployment
 
-1. 到 repo 的 Settings → Pages。
-2. Source 選 Deploy from a branch，Branch 選 `main`、資料夾選 `/ (root)`，按 Save。
-3. 約一分鐘後就能從上面的網址打開。
+The whole tool is a single `index.html` with no build step.
 
-本機使用：直接用瀏覽器開啟 `index.html` 即可。
+1. Open the repository's Settings → Pages.
+2. Under Source, choose "Deploy from a branch", pick `main` and the `/ (root)` folder, then click Save.
+3. After about a minute, the site is available at the URL above.
 
-## 免責聲明
+To use it locally, open `index.html` in a browser.
 
-本工具僅供試算參考，不構成投資建議，也不保證任何報酬率。市場參考值為過去的約略年化報酬，來源列在頁面底部。
+## Disclaimer
+
+This tool is for estimates only. It is not investment advice and does not guarantee any return. Market reference figures are approximate historical annualized returns; their sources are listed at the bottom of the page.
